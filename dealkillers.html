@@ -1,0 +1,480 @@
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/pdfkit@0.19.1/js/pdfkit.standalone.min.js"></script>
+<button id="test-pdf">Generate Test PDF</button>
+
+<div id="dk-app" class="deal-killers-app">
+
+  <form id="dk-form">
+    <h1>Deal Killers: 12 Deal Filters Every Property Must Pass</h1>
+
+    <div class="form-section">
+      <h2>Deal Reference</h2>
+      <label>
+        <span class="field-label">Deal Reference</span>
+        <input type="text" id="dk-dealReference" name="dealReference" maxlength="200"
+          placeholder="Oak Ridge Apts – Dallas TX – 198 units – $21.5M">
+      </label>
+    </div>
+
+    <div class="form-section">
+      <h2>E-Mail Address</h2>
+      <label>
+        <span class="field-label">E-Mail Address</span>
+        <input type="email" id="dk-email" name="email" placeholder="you@company.com">
+      </label>
+    </div>
+
+    <div class="form-section">
+      <h2>The 12 Deal Filters</h2>
+
+      <div class="filters-grid">
+
+        <!-- 1. Income Integrity -->
+        <div class="filter-card">
+          <div class="filter-label">
+            1. Income Integrity – Can reported income be independently verified?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="incomeIntegrity" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="incomeIntegrity" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="incomeIntegrity" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 2. Expense Reality -->
+        <div class="filter-card">
+          <div class="filter-label">
+            2. Expense Reality – Are operating expenses credible for this asset and market?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="expenseReality" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="expenseReality" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="expenseReality" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 3. Physical Condition -->
+        <div class="filter-card">
+          <div class="filter-label">
+            3. Physical Condition – Does the physical asset align with underwriting assumptions?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="physicalCondition" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="physicalCondition" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="physicalCondition" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 4. Deferred Maintenance -->
+        <div class="filter-card">
+          <div class="filter-label">
+            4. Deferred Maintenance – Is deferred maintenance fully identified and capitalized?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="deferredMaintenance" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="deferredMaintenance" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="deferredMaintenance" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 5. Market Demand -->
+        <div class="filter-card">
+          <div class="filter-label">
+            5. Market Demand – Is there durable demand at the assumed rent levels?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="marketDemand" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="marketDemand" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="marketDemand" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 6. Submarket Quality -->
+        <div class="filter-card">
+          <div class="filter-label">
+            6. Submarket Quality – Does the submarket support long-term tenancy and liquidity?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="submarketQuality" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="submarketQuality" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="submarketQuality" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 7. Tenant Risk -->
+        <div class="filter-card">
+          <div class="filter-label">
+            7. Tenant Risk – Is tenant concentration or profile a material risk?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="tenantRisk" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="tenantRisk" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="tenantRisk" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 8. Management Capability -->
+        <div class="filter-card">
+          <div class="filter-label">
+            8. Management Capability – Is there proven capacity to operate this asset type?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="managementCapability" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="managementCapability" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="managementCapability" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 9. Capital Stack Risk -->
+        <div class="filter-card">
+          <div class="filter-label">
+            9. Capital Stack Risk – Does the capital structure amplify downside unacceptably?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="capitalStackRisk" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="capitalStackRisk" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="capitalStackRisk" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 10. Exit Liquidity -->
+        <div class="filter-card">
+          <div class="filter-label">
+            10. Exit Liquidity – Is there a realistic exit under stressed conditions?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="exitLiquidity" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="exitLiquidity" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="exitLiquidity" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 11. Timing Risk -->
+        <div class="filter-card">
+          <div class="filter-label">
+            11. Timing Risk – Is the execution timeline exposed to external shocks?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="timingRisk" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="timingRisk" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="timingRisk" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+
+        <!-- 12. Unknowns -->
+        <div class="filter-card">
+          <div class="filter-label">
+            12. Unknowns – Are there unresolved unknowns that materially affect risk?
+          </div>
+
+          <div class="radio-row">
+            <label>
+              <input type="radio" name="unknowns" value="Pass">
+              Pass
+            </label>
+
+            <label>
+              <input type="radio" name="unknowns" value="Fail">
+              Fail
+            </label>
+
+            <label>
+              <input type="radio" name="unknowns" value="Unverifiable">
+              Unverifiable
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <button id="dk-submitBtn" type="submit">
+      Generate Deal Killers Output
+    </button>
+
+    <div id="dk-status"></div>
+  </form>
+
+
+
+
+
+
+  <div id="dk-success" class="success-screen">
+    <h1 class="success-title">Deal Killers Output Generated</h1>
+
+    <div class="deal-information-wrapper">
+      <div id="dealReference" class="deal-info-meta reference">
+        <strong>Deal Reference:</strong>
+        <span class="info-span">Red Rock LTD - Austin TX</span>
+      </div>
+      <div id="timestamp" class="deal-info-meta timestamp">
+        <strong>Timestamp:</strong>
+        <span class="info-span">03/20/2026, 10:05:32 AM</span>
+      </div>
+      <div id="email" class="deal-info-meta email">
+        <strong>For:</strong>
+        <span class="info-span">johnwilhoit@icloud.com</span>
+      </div>
+    </div>
+
+
+    <div class="output-summary">
+      <div class="summary-stat pass-color">
+        <strong id="pass-summary-count" class="summary-count">8</strong>
+        <span>Passed</span>
+      </div>
+
+      <div class="summary-stat unverifiable-color">
+        <strong id="unverifiable-summary-count" class="summary-count ">4</strong>
+        <span>Unverifiable</span>
+      </div>
+
+      <div class="summary-stat fail-color">
+        <strong id="fail-summary-count" class="summary-count">8</strong>
+        <span>Failed</span>
+      </div>
+      <div class="summary-stat">
+        <strong class="summary-count">12</strong>
+        <span>Total Filters</span>
+      </div>
+    </div>
+
+    <div class="output-determination">
+      <h2>Determination: <span id="determination-text">Decision Incomplete</span></h2>
+    </div>
+
+    <table id="dk-results" class="dk-results-table">
+      <thead>
+        <tr>
+          <th>DEAL FILTER</th>
+          <th>ASSESSMENT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr id="incomeIntegrity">
+          <td class="filter-question">1. Income Integrity – Can reported income be independently verified?</td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="expenseReality">
+          <td class="filter-question">2. Expense Reality – Are operating expenses credible for this asset and market?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="physicalCondition">
+          <td class="filter-question">3. Physical Condition – Does the physical asset align with underwriting
+            assumptions?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="deferredMaintenance">
+          <td class="filter-question">4. Deferred Maintenance – Is deferred maintenance fully identified and
+            capitalized?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="marketDemand">
+          <td class="filter-question">5. Market Demand – Is there durable demand at the assumed rent levels?</td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="submarketQuality">
+          <td class="filter-question">6. Submarket Quality – Does the submarket support long-term tenancy and liquidity?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="tenantRisk">
+          <td class="filter-question">7. Tenant Risk – Is tenant concentration or profile a material risk?</td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="managementCapability">
+          <td class="filter-question">8. Management Capability – Is there proven capacity to operate this asset type?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="capitalStackRisk">
+          <td class="filter-question">9. Capital Stack Risk – Does the capital structure amplify downside unacceptably?
+          </td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="exitLiquidity">
+          <td class="filter-question">10. Exit Liquidity – Is there a realistic exit under stressed conditions?</td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="timingRisk">
+          <td class="filter-question">11. Timing Risk – Is the execution timeline exposed to external shocks?</td>
+          <td class="filter-result"></td>
+        </tr>
+
+        <tr id="unknowns">
+          <td class="filter-question">12. Unknowns – Are there unresolved unknowns that materially affect risk?</td>
+          <td class="filter-result"></td>
+        </tr>
+      </tbody>
+    </table>
+
+
+
+
+    <div class="output-actions">
+      <a id="dk-download-btn" href="javascript:void(0)" class="btn disabled" aria-disabled="true">
+        Preparing PDF...
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
