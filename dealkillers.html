@@ -1,6 +1,5 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/pdfkit@0.19.1/js/pdfkit.standalone.min.js"></script>
-<button id="test-pdf">Generate Test PDF</button>
 
 <div id="dk-app" class="deal-killers-app">
 
@@ -12,7 +11,7 @@
       <label>
         <span class="field-label">Deal Reference</span>
         <input type="text" id="dk-dealReference" name="dealReference" maxlength="200"
-          placeholder="Oak Ridge Apts – Dallas TX – 198 units – $21.5M">
+          placeholder="Oak Ridge Apts – Dallas TX – 198 units – $21.5M" required>
       </label>
     </div>
 
@@ -20,7 +19,7 @@
       <h2>E-Mail Address</h2>
       <label>
         <span class="field-label">E-Mail Address</span>
-        <input type="email" id="dk-email" name="email" placeholder="you@company.com">
+        <input type="email" id="dk-email" name="email" placeholder="you@company.com" required>
       </label>
     </div>
 
@@ -331,18 +330,12 @@
       </div>
     </div>
 
-    <button id="dk-submitBtn" type="submit">
+    <button id="dk-submitBtn" type="submit" class="app-button">
       Generate Deal Killers Output
     </button>
 
     <div id="dk-status"></div>
   </form>
-
-
-
-
-
-
   <div id="dk-success" class="success-screen">
     <h1 class="success-title">Deal Killers Output Generated</h1>
 
@@ -360,8 +353,6 @@
         <span class="info-span">johnwilhoit@icloud.com</span>
       </div>
     </div>
-
-
     <div class="output-summary">
       <div class="summary-stat pass-color">
         <strong id="pass-summary-count" class="summary-count">8</strong>
@@ -385,6 +376,14 @@
 
     <div class="output-determination">
       <h2>Determination: <span id="determination-text">Decision Incomplete</span></h2>
+    </div>
+    <div class="output-actions">
+      <a id="dk-view-pdf-btn" class="app-button" href="#" target="_blank">
+        View PDF
+      </a>
+      <a id="dk-download-btn" class="app-button" href="javascript:void(0)" aria-disabled="false">
+        Download PDF
+      </a>
     </div>
 
     <table id="dk-results" class="dk-results-table">
@@ -465,15 +464,6 @@
         </tr>
       </tbody>
     </table>
-
-
-
-
-    <div class="output-actions">
-      <a id="dk-download-btn" href="javascript:void(0)" class="btn disabled" aria-disabled="true">
-        Preparing PDF...
-      </a>
-    </div>
   </div>
 </div>
 

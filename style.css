@@ -66,17 +66,43 @@
     width: auto;
   }
 
-  #dk-submitBtn {
+ .app-button {
     background: #104E75;
     color: white;
     padding: 16px 48px;
     font-size: 1.1rem;
     font-weight: 600;
+    text-decoration: none;
     border: none;
     border-radius: 9999px;
     cursor: pointer;
     margin-top: 20px;
   }
+
+  .output-actions {
+    gap: 15px; 
+  }
+
+  #dk-view-pdf-btn {
+      background: #fff;
+      color: #104E75;
+      border: 2px solid #104E75;
+  }
+
+  #dk-view-pdf-btn:hover {
+      background: #104E75;
+      color: #fff;
+      border: 2px solid #104E75;
+      transform: translateY(-1px);
+  }
+
+  #dk-download-btn:hover {
+    background: #12649c;
+    border-color: #12649c;
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+  }
+  
 
   #dk-submitBtn[disabled] {
     opacity: 0.65;

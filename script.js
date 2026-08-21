@@ -5,6 +5,77 @@ const dkSuccess = document.getElementById("dk-success");
 const dkResultsTable = document.getElementById("dk-results");
 
 
+// Page 1 Variables 
+
+const property = 'Red Rock LTD - Austin TX'; 
+const timestamp = 'Timestamp: 03/20/2026, 10:05:32 AM'; 
+const email = 'johnwilhoit@icloud.com'; 
+
+
+const determinationIncomplete = 'Decision Incomplete';
+const determinationStop = 'STOP';
+const determinationClear = 'CLEAR';
+
+// Page 4 Variables
+const disclaimerTitle = `Professional Use and Disclaimer`;
+const disclaimerBody = `This material is provided solely for professional reference and decision-support purposes. It is meant to assist with structured real estate screening and decision-making but does not constitute investment, legal, tax, accounting, engineering, environmental, valuation, lending, or other professional advice.
+
+Deal Filters: The 12 Deal Filters Every Property Must Pass, along with the related output pages, interpretation pages, and The Walk-Away Test, are preliminary decision tools only. They are not underwriting, due diligence, an appraisal, a property condition assessment, a market study, or a final investment recommendation. They are designed to support disciplined judgment, not replace independent verification and qualified professional review.
+
+All outputs rely on the completeness, accuracy, and reliability of the information provided or available at the time of review. No representation or warranty is made that any output, determination, interpretation, or decision posture is complete, accurate, or suitable for any specific transaction, investor, lender, property, market, or legal structure.
+
+Using these materials does not establish an attorney-client, advisor-client, fiduciary, brokerage, lending, consulting, partnership, joint venture, or any other professional relationship unless it is explicitly formed in a separate written agreement. The user is solely responsible for all decisions, due diligence, underwriting conclusions, negotiations, approvals, capital commitments, and related actions.
+
+Users should consult qualified legal, tax, accounting, engineering, environmental, insurance, lending, and investment professionals before making any real estate decisions. By using these materials, the user acknowledges that real estate decisions involve uncertainty and risk, and that no tool, screen, framework, or written output can eliminate the possibility of loss, error, omission, changed conditions, or adverse outcomes.
+
+These materials may not be reproduced, redistributed, resold, or presented as professional advice to third parties without prior written permission from Real Estate Tradecraft, except for internal decision-support use by the original purchaser or authorized user.
+
+Use these materials as a discipline tool, not as a substitute for professional judgment, independent verification, or qualified advice.`;
+
+
+// Page 2 Variables
+const interpretationTitle = `Decision Interpretation`;
+
+const interpretationIntroIncomplete = `STOP — Decision Incomplete`;
+const interpretationIntroStop = `STOP — Deal Killer Identified`;
+const interpretationIntroClear = `CLEAR — No Deal Killers Identified`;
+
+
+const interpretationBodyIncomplete = `The current output should be read as STOP — Decision Incomplete. No filters were marked Fail, but one or more were marked Unverifiable, indicating the screen did not produce a clear proceed decision based on the information reviewed at this stage. Under the current Deal Filters methodology, unresolved items are enough to stop the deal from advancing as though risk has been adequately verified.
+
+This result does not indicate that the opportunity is dead. It means the burden of proof has not yet been met. Deal Filters: The 12 Deal Filters Every Property Must Pass are designed to identify structural weaknesses, unsupported assumptions, and unresolved risks before more underwriting time, diligence expense, negotiation effort, or capital is invested. When multiple items remain unverifiable, the correct approach is not to assume the deal is fine; it is to understand that the file is still incomplete.
+
+The practical implication is clear: unresolved items should now be considered gating issues. Areas marked Unverifiable require verification before the deal can be deemed ready to proceed. Missing proof should not be mistaken for implied support. A strong process requires the analyst, sponsor, or decision-maker to pause progress until the unresolved issues are narrowed, verified, or clearly reframed with documented conditions.
+
+The correct approach now is to pause, verify, and document. Record what is unresolved, why it remains unresolved, and what specific evidence is needed before the deal can move forward again. A decision-incomplete screen is not a soft result; it is a decision-control event. The purpose of the screen is to safeguard attention, credibility, and capital from drifting deeper into an opportunity that has not yet earned a clear proceeding.`;
+
+const interpretationBodyClear = `The current output should be read as CLEAR — No Deal Killers Identified. All 12 filters were marked Pass, meaning no structural disqualifiers were identified based on the information reviewed at this stage. Under the current Deal Filters methodology, this is the only outcome that qualifies as a clean preliminary screen.
+
+This result indicates that the opportunity seems credible enough to advance to the next phase of disciplined review. It does not mean the deal is approved, risk-free, or exempt from further scrutiny. Deal Filters: The 12 Deal Filters Every Property Must Pass is a front-end screening tool created to determine whether an opportunity appears sufficiently clean to warrant additional underwriting, diligence, negotiation, and professional review. It is not a substitute for those processes.
+
+The practical implication is clear: the deal has passed the initial screen, and further steps can move forward. That work should stay disciplined and based on evidence. A clear review isn't permission to lower standards, but to keep applying them. The strength of the outcome is that no filter identified a failed or unresolved condition at the preliminary stage.
+
+The correct posture now is to advance, verify, and document. Move forward with underwriting and diligence, but continue testing assumptions, confirming supporting evidence, and recording the basis for material decisions as the file develops. A strong process does not end when a deal clears the screen. It becomes even more important once the deal has earned the right to move forward.`;
+
+const interpretationBodyStop = `The current output should be read as STOP — Deal Killer Identified. One or more filters were marked Fail, meaning a structural disqualifier has been identified based on the information reviewed at this stage. According to the current Deal Filters methodology, any failed filter is enough to prevent the deal from moving forward as if it remains clean.
+
+This result does not mean the file can never be reopened. It indicates that the opportunity has failed the preliminary screen in its current form and should not proceed based on optimism, momentum, or incomplete explanations. Deal Filters: The 12 Deal Filters Every Property Must Pass are designed to identify disqualifying weaknesses before more underwriting time, diligence expense, negotiation effort, or capital commitment is invested. When a filter is failed, the responsibility shifts from selling the deal to demonstrating why the failure is no longer valid.
+
+The practical implication is clear: the failed item should be regarded as a stopping point, not as a note for later review. Analyzing a deal with an unresolved structural failure is rarely disciplined. More often, it is confirmation bias masquerading as diligent work. Strong processes require the analyst, sponsor, or decision-maker to halt progress unless verifiable new evidence definitively resolves the failed condition.
+
+The correct approach now is to stop, document, and define conditions for reconsideration. Record what failed, why it failed, and what specific evidence would be needed before reopening the deal. A failed screen is not just a negative impression; it is a decision-control event. The value of the screen lies in protecting attention, credibility, and capital from drifting further into an opportunity that has not been earned.`;
+
+// Page 3 PDF Variables
+const marketingTextCTA = `Get The Walk Away Test — $49.`; 
+const marketingTextClear = `If the deal remains active and you need to convert preliminary confidence into a documented proceed, pause, or walk away posture, The Walk Away Test is the next decision-control step.`
+const marketingTextCStop = `When a deal fails the screen, the next step is not another round of hopeful analysis. The next step is a documented stop, pause, or proceed-with-conditions posture.`
+const marketingTextIncomplete = `When the screen is not clean, the next step is not optimism. The next step is a documented proceed, pause, or walk away posture.`
+
+
+
+
+
+
 function getTimestamp() {
     return new Date().toLocaleString("en-US", {
         month: "2-digit",
@@ -93,21 +164,30 @@ function updateSummary(counts) {
 
 function getDetermination(counts) {
     if (counts.passCount === 12) {
-        return "CLEAR — No Deal Killers Identified";
+        return "PASS";
     }
 
     if (counts.failCount > 0) {
-        return "STOP — Deal Killer Identified";
+        return "STOP";
     }
 
-    return "STOP — Decision Incomplete";
+    return "INCOMPLETE";
 }
 
 
 function updateDetermination(counts) {
     const finalResult = getDetermination(counts);
-
-    document.querySelector("#determination-text").textContent = finalResult;
+    let resultText = 'STOP — Decision Incomplete'; 
+    let bgClass = 'unverified-bg'; 
+    if (finalResult === 'PASS') {
+        resultText = 'CLEAR — No Deal Killers Identified'; 
+        bgClass = 'pass-bg'
+    } else if (finalResult === 'STOP') {
+        resultText = 'STOP — Deal Killer Identified'
+        bgClass = 'fail-bg'
+    }
+    document.querySelector(".output-determination").classList.add(bgClass);
+    document.querySelector("#determination-text").textContent = resultText;
 }
 
 
@@ -118,7 +198,10 @@ dkForm.addEventListener("submit", (e) => {
     const counts = updateResults(formData);
     updateSummary(counts);
     updateDetermination(counts);
+    const pdfDetermination = getDetermination(counts); 
     showResults();
+
+    generatePDF(formData, pdfDetermination); 
 });
 
 function addHeader(doc) {
@@ -249,98 +332,10 @@ function addFooter(doc) {
     doc.fillColor('#000000');
 }
 
-// Page 1 Variables 
-
-const title = 'Deal Filters Output'; 
-const property = 'Red Rock LTD - Austin TX'; 
-const timestamp = 'Timestamp: 03/20/2026, 10:05:32 AM'; 
-const email = 'johnwilhoit@icloud.com'; 
-
-
-const determinationIncomplete = 'Decision Incomplete';
-const determinationStop = 'STOP';
-const determinationClear = 'CLEAR';
-
-
-const testFormData = new FormData();
-
-testFormData.append('name', 'Red Rock LTD');
-testFormData.append('address', 'Austin TX');
-
-testFormData.append('purchase-price', 'Pass');
-testFormData.append('property-location', 'Fail');
-testFormData.append('property-condition', 'Pass');
-testFormData.append('market-rent', 'Unverifiable');
-testFormData.append('occupancy', 'Pass');
-testFormData.append('operating-expenses', 'Pass');
-testFormData.append('property-taxes', 'Fail');
-testFormData.append('insurance-costs', 'Unverifiable');
-testFormData.append('debt-service', 'Pass');
-testFormData.append('cash-flow', 'Pass');
-testFormData.append('exit-strategy', 'Fail');
-testFormData.append('overall-deal-risk', 'Pass');
 
 
 
-// Page 4 Variables
-const disclaimerTitle = `Professional Use and Disclaimer`;
-const disclaimerBody = `This material is provided solely for professional reference and decision-support purposes. It is meant to assist with structured real estate screening and decision-making but does not constitute investment, legal, tax, accounting, engineering, environmental, valuation, lending, or other professional advice.
-
-Deal Filters: The 12 Deal Filters Every Property Must Pass, along with the related output pages, interpretation pages, and The Walk-Away Test, are preliminary decision tools only. They are not underwriting, due diligence, an appraisal, a property condition assessment, a market study, or a final investment recommendation. They are designed to support disciplined judgment, not replace independent verification and qualified professional review.
-
-All outputs rely on the completeness, accuracy, and reliability of the information provided or available at the time of review. No representation or warranty is made that any output, determination, interpretation, or decision posture is complete, accurate, or suitable for any specific transaction, investor, lender, property, market, or legal structure.
-
-Using these materials does not establish an attorney-client, advisor-client, fiduciary, brokerage, lending, consulting, partnership, joint venture, or any other professional relationship unless it is explicitly formed in a separate written agreement. The user is solely responsible for all decisions, due diligence, underwriting conclusions, negotiations, approvals, capital commitments, and related actions.
-
-Users should consult qualified legal, tax, accounting, engineering, environmental, insurance, lending, and investment professionals before making any real estate decisions. By using these materials, the user acknowledges that real estate decisions involve uncertainty and risk, and that no tool, screen, framework, or written output can eliminate the possibility of loss, error, omission, changed conditions, or adverse outcomes.
-
-These materials may not be reproduced, redistributed, resold, or presented as professional advice to third parties without prior written permission from Real Estate Tradecraft, except for internal decision-support use by the original purchaser or authorized user.
-
-Use these materials as a discipline tool, not as a substitute for professional judgment, independent verification, or qualified advice.`;
-
-
-// Page 2 Variables
-const interpretationTitle = `Decision Interpretation`;
-
-const interpretationIntroIncomplete = `STOP — Decision Incomplete`;
-const interpretationIntroStop = `STOP — Deal Killer Identified`;
-const interpretationIntroClear = `CLEAR — No Deal Killers Identified`;
-
-
-const interpretationBodyIncomplete = `The current output should be read as STOP — Decision Incomplete. No filters were marked Fail, but one or more were marked Unverifiable, indicating the screen did not produce a clear proceed decision based on the information reviewed at this stage. Under the current Deal Filters methodology, unresolved items are enough to stop the deal from advancing as though risk has been adequately verified.
-
-This result does not indicate that the opportunity is dead. It means the burden of proof has not yet been met. Deal Filters: The 12 Deal Filters Every Property Must Pass are designed to identify structural weaknesses, unsupported assumptions, and unresolved risks before more underwriting time, diligence expense, negotiation effort, or capital is invested. When multiple items remain unverifiable, the correct approach is not to assume the deal is fine; it is to understand that the file is still incomplete.
-
-The practical implication is clear: unresolved items should now be considered gating issues. Areas marked Unverifiable require verification before the deal can be deemed ready to proceed. Missing proof should not be mistaken for implied support. A strong process requires the analyst, sponsor, or decision-maker to pause progress until the unresolved issues are narrowed, verified, or clearly reframed with documented conditions.
-
-The correct approach now is to pause, verify, and document. Record what is unresolved, why it remains unresolved, and what specific evidence is needed before the deal can move forward again. A decision-incomplete screen is not a soft result; it is a decision-control event. The purpose of the screen is to safeguard attention, credibility, and capital from drifting deeper into an opportunity that has not yet earned a clear proceeding.`;
-
-const interpretationBodyClear = `The current output should be read as CLEAR — No Deal Killers Identified. All 12 filters were marked Pass, meaning no structural disqualifiers were identified based on the information reviewed at this stage. Under the current Deal Filters methodology, this is the only outcome that qualifies as a clean preliminary screen.
-
-This result indicates that the opportunity seems credible enough to advance to the next phase of disciplined review. It does not mean the deal is approved, risk-free, or exempt from further scrutiny. Deal Filters: The 12 Deal Filters Every Property Must Pass is a front-end screening tool created to determine whether an opportunity appears sufficiently clean to warrant additional underwriting, diligence, negotiation, and professional review. It is not a substitute for those processes.
-
-The practical implication is clear: the deal has passed the initial screen, and further steps can move forward. That work should stay disciplined and based on evidence. A clear review isn't permission to lower standards, but to keep applying them. The strength of the outcome is that no filter identified a failed or unresolved condition at the preliminary stage.
-
-The correct posture now is to advance, verify, and document. Move forward with underwriting and diligence, but continue testing assumptions, confirming supporting evidence, and recording the basis for material decisions as the file develops. A strong process does not end when a deal clears the screen. It becomes even more important once the deal has earned the right to move forward.`;
-
-const interpretationBodyStop = `The current output should be read as STOP — Deal Killer Identified. One or more filters were marked Fail, meaning a structural disqualifier has been identified based on the information reviewed at this stage. According to the current Deal Filters methodology, any failed filter is enough to prevent the deal from moving forward as if it remains clean.
-
-This result does not mean the file can never be reopened. It indicates that the opportunity has failed the preliminary screen in its current form and should not proceed based on optimism, momentum, or incomplete explanations. Deal Filters: The 12 Deal Filters Every Property Must Pass are designed to identify disqualifying weaknesses before more underwriting time, diligence expense, negotiation effort, or capital commitment is invested. When a filter is failed, the responsibility shifts from selling the deal to demonstrating why the failure is no longer valid.
-
-The practical implication is clear: the failed item should be regarded as a stopping point, not as a note for later review. Analyzing a deal with an unresolved structural failure is rarely disciplined. More often, it is confirmation bias masquerading as diligent work. Strong processes require the analyst, sponsor, or decision-maker to halt progress unless verifiable new evidence definitively resolves the failed condition.
-
-The correct approach now is to stop, document, and define conditions for reconsideration. Record what failed, why it failed, and what specific evidence would be needed before reopening the deal. A failed screen is not just a negative impression; it is a decision-control event. The value of the screen lies in protecting attention, credibility, and capital from drifting further into an opportunity that has not been earned.`;
-
-// Page 3 PDF Variables
-const marketingTextCTA = `Get The Walk Away Test — $49.`; 
-const marketingTextClear = `If the deal remains active and you need to convert preliminary confidence into a documented proceed, pause, or walk away posture, The Walk Away Test is the next decision-control step.`
-const marketingTextCStop = `When a deal fails the screen, the next step is not another round of hopeful analysis. The next step is a documented stop, pause, or proceed-with-conditions posture.`
-const marketingTextIncomplete = `When the screen is not clean, the next step is not optimism. The next step is a documented proceed, pause, or walk away posture.`
-
-
-
-
-function generatePDF(formData) {
+function generatePDF(formData, pdfDetermination) {
 
       // =====================================================
     // CREATE PDF
@@ -397,22 +392,62 @@ function generatePDF(formData) {
             type: 'application/pdf'
         });
 
-
-        console.log('Blob:', blob);
-        console.log('Blob size:', blob.size);
-
-
         const url = URL.createObjectURL(blob);
 
+        // View PDF button
+        const viewBtn = document.getElementById('dk-view-pdf-btn');
 
-        window.open(url, '_blank');
+        viewBtn.href = url;
+        viewBtn.target = '_blank';
+        viewBtn.style.display = 'inline-block';
+
+        // Download PDF button
+        const downloadBtn = document.getElementById('dk-download-btn');
+
+        downloadBtn.href = url;
+        downloadBtn.download = 'deal-killers-results.pdf';
+        downloadBtn.style.display = 'inline-block';
 
     });
 
+    // Get submission data
+    const title = 'Deal Filters Output'; 
+    const property = formData.get('dealReference');
+    const email = formData.get('email');
+    // Create submission timestamp
+    const timestamp = getTimestamp();
+    let marketingText;
+    let interpretationIntro;
+    let interpretationBody;
+    let determinationText; 
+
+    if (pdfDetermination === 'PASS') {
+
+        interpretationIntro = interpretationIntroClear;
+        interpretationBody = interpretationBodyClear;
+        marketingText = marketingTextClear;
+        determinationText = determinationClear; 
+
+    } else if (pdfDetermination === 'STOP') {
+
+        interpretationIntro = interpretationIntroStop;
+        interpretationBody = interpretationBodyStop;
+        marketingText = marketingTextCStop;
+        determinationText = determinationStop; 
+
+
+    } else if (pdfDetermination === 'INCOMPLETE') {
+        interpretationIntro = interpretationIntroIncomplete;
+        interpretationBody = interpretationBodyIncomplete;
+        marketingText = marketingTextIncomplete;
+        determinationText = determinationIncomplete; 
+    }
+
     createPDFIntro(doc, title, property, timestamp, email); 
-    PDFCreateTable(doc, testFormData);
-    createPDFInterpretationPage(doc, interpretationTitle, interpretationIntroClear, interpretationBodyClear); 
-    createPDFMarketingPage(doc, marketingTextClear, marketingTextCTA); 
+    createPDFDeterminationBox(doc, pdfDetermination, determinationText); 
+    PDFCreateTable(doc, formData);
+    createPDFInterpretationPage(doc, interpretationTitle, interpretationIntro, interpretationBody); 
+    createPDFMarketingPage(doc, marketingText, marketingTextCTA); 
     createPDFDisclaimerPage(doc); 
     doc.end();
 
@@ -422,84 +457,6 @@ document.getElementById('test-pdf').addEventListener('click', () => {
     generatePDF(testFormData);
 });
 
-// document.getElementById('test-pdf').addEventListener('click', function () {
-
-
-//     // =====================================================
-//     // CREATE PDF
-//     // =====================================================
-
-//     const doc = new PDFDocument({
-//         font: 'Helvetica'
-//     });
-
-
-//     // =====================================================
-//     // HEADER / FOOTER
-//     // =====================================================
-
-//     // Add header/footer to every NEW page
-//     doc.on('pageAdded', function () {
-
-//         addHeader(doc);
-//         // addFooter(doc);
-
-//     });
-
-//     // Add header/footer to first page
-//     addHeader(doc);
-//     // addFooter(doc);
-
-//     // Start content below header
-//     doc.y = 100;
-
-//     // =====================================================
-//     // COLLECT PDF DATA
-//     // =====================================================
-
-//     const chunks = [];
-
-
-//     doc.on('data', function (chunk) {
-
-//         chunks.push(chunk);
-
-//     });
-
-//     // =====================================================
-//     // PDF FINISHED
-//     // =====================================================
-
-//     doc.on('end', function () {
-
-//         console.log('PDF generated!');
-//         console.log('Chunks:', chunks.length);
-
-
-//         const blob = new Blob(chunks, {
-//             type: 'application/pdf'
-//         });
-
-
-//         console.log('Blob:', blob);
-//         console.log('Blob size:', blob.size);
-
-
-//         const url = URL.createObjectURL(blob);
-
-
-//         window.open(url, '_blank');
-
-//     });
-
-//     createPDFIntro(doc, title, property, timestamp, email); 
-//     PDFCreateTable(doc, testFormData);
-//     createPDFInterpretationPage(doc, interpretationTitle, interpretationIntroClear, interpretationBodyClear); 
-//     createPDFMarketingPage(doc, marketingTextClear, marketingTextCTA); 
-//     createPDFDisclaimerPage(doc); 
-//     doc.end();
-
-// });
 
 
  function createPDFIntro(doc, title, property, timestamp, email) {
@@ -516,24 +473,38 @@ document.getElementById('test-pdf').addEventListener('click', () => {
 
     // Property
     doc
-        .font('Helvetica')
+        .font('Helvetica-Bold')
         .fontSize(18)
+        .text('Deal Reference: ', {
+            continued: true
+        })
+        .font('Helvetica')
         .text(property, {
-            width: 510, 
+            width: 510,
             align: 'left'
         });
 
 
     // Timestamp
     doc
+        .font('Helvetica-Bold')
         .fontSize(18)
+        .text('Timestamp: ', {
+            continued: true
+        })
+        .font('Helvetica')
         .text(timestamp);
 
 
     // Recipient
     doc
+        .font('Helvetica-Bold')
         .fontSize(18)
-        .text(`For: ${email}`);
+        .text('For: ', {
+            continued: true
+        })
+        .font('Helvetica')
+        .text(email);
 
 
     doc.moveDown();
@@ -625,6 +596,8 @@ function createPDFDeterminationBox(doc, determination, determinationText) {
     let fillColor = '#D3D3D3'; 
     if(determination === 'PASS') {
         fillColor = '#E8F5E9'
+    } else  if(determination === 'STOP') {
+        fillColor = '#fbdcdc'
     }
 
 
@@ -697,12 +670,11 @@ function PDFCreateTable(doc, formData) {
     let counter = 1; 
 
     for (const [key, value] of formData) {
-        if(key === 'name' || key === 'address') { continue }
+        if(key === 'email' || key === 'dealReference') { continue }
 
-        let formattedKey = key
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+        const formattedKey = key
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/^./, str => str.toUpperCase());
 
         if (value === "Pass") {
             valueText = "PASS";
